@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previous Year Question Analyzer</title>
+<meta name="description" content="Paste past exam questions and see the five topics that come up most often. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='11' width='26' height='10' rx='3' fill='%23ffe14d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Previous Year Question Analyzer</h1>
+    <p>Paste past exam questions and see the five topics that come up most.</p>
+  </header>
+
+  <div class="workspace">
+    <section class="panel" aria-labelledby="in-h">
+      <h2 id="in-h">Your questions</h2>
+      <label for="input" class="hint">One question per line, or numbered (1., Q2, a)). Lines like "Section A" or "2023" are skipped.</label>
+      <textarea id="input" rows="14" placeholder="1. Define a pointer in C.&#10;2. Explain call by value and call by reference.&#10;3. Write a program to reverse a string using pointers."></textarea>
+
+      <fieldset>
+        <legend>How should topics be found?</legend>
+        <label class="option"><input type="radio" name="mode" id="mode-auto" checked>
+          <span><strong>Detect automatically</strong><small>Finds words and phrases that repeat across questions.</small></span></label>
+        <label class="option"><input type="radio" name="mode" id="mode-topics">
+          <span><strong>Use my topic list</strong><small>Counts questions that match keywords you choose.</small></span></label>
+      </fieldset>
+
+      <div id="topic-box" hidden>
+        <label for="preset">Start from a subject</label>
+        <select id="preset">
+          <option value="c">C programming</option>
+          <option value="ds">Data structures</option>
+          <option value="dbms">DBMS</option>
+          <option value="">Blank list</option>
+        </select>
+        <label for="topic-list" class="hint">One topic per line: Topic name: keyword, keyword</label>
+        <textarea id="topic-list" rows="8" spellcheck="false"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="run">Analyze questions</button>
+        <button type="button" class="btn" id="sample">Load sample</button>
+        <button type="button" class="btn" id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="out-h">
+      <h2 id="out-h">Top five topics</h2>
+      <div id="results" tabindex="-1" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <footer>Everything runs in your browser. Nothing you paste is uploaded.</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
